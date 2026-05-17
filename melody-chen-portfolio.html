@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melody Chen — Social Media & Ads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F9F4EE;
+      --warm-white: #FDF9F5;
+      --brown-light: #E8D9C8;
+      --brown-mid: #C4A882;
+      --brown-dark: #8B6A42;
+      --brown-deep: #5C4028;
+      --mocha: #3E2A14;
+      --accent: #C47B4A;
+      --sage: #9AAF8B;
+      --text-main: #3E2A14;
+      --text-muted: #8B7355;
+      --text-light: #B09A7F;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(249,244,238,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--brown-light);
+    }
+    .nav-logo {
+      font-family: 'Fredoka One', cursive; font-size: 21px;
+      color: var(--brown-dark); text-decoration: none; cursor: pointer;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-size: 14px; font-weight: 600; color: var(--text-muted);
+      text-decoration: none; cursor: pointer; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown-deep); }
+    .nav-cta {
+      background: var(--brown-deep) !important; color: #FDF9F5 !important;
+      padding: 0.45rem 1.1rem; border-radius: 50px; transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--mocha) !important; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700;
+      padding: 0.75rem 1.8rem; border-radius: 50px; text-decoration: none;
+      border: none; cursor: pointer; transition: transform 0.15s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--brown-deep); color: #FDF9F5; box-shadow: 0 4px 16px rgba(62,42,20,0.18); }
+    .btn-dark:hover { background: var(--mocha); }
+    .btn-outline { background: transparent; color: var(--brown-dark); border: 2px solid var(--brown-mid); }
+    .btn-outline:hover { background: var(--brown-light); border-color: var(--brown-dark); }
+    .btn-accent { background: var(--accent); color: #FDF9F5; box-shadow: 0 4px 16px rgba(196,123,74,0.25); }
+    .btn-accent:hover { background: #b56e40; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 8rem 2.5rem 5rem; position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 55% at 85% 35%, #E8D9C8 0%, transparent 65%),
+                  radial-gradient(ellipse 40% 50% at 5% 85%, #ddd0be 0%, transparent 55%);
+    }
+    .blob { position: absolute; border-radius: 50%; opacity: 0.16; animation: bfloat 8s ease-in-out infinite; }
+    .blob-1 { width: 360px; height: 360px; background: var(--brown-mid); top: -70px; right: -50px; }
+    .blob-2 { width: 200px; height: 200px; background: var(--accent); bottom: 80px; right: 200px; animation-duration: 10s; animation-direction: reverse; }
+    .blob-3 { width: 140px; height: 140px; background: var(--sage); top: 220px; right: 340px; animation-duration: 6s; opacity: 0.11; }
+    @keyframes bfloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-16px) scale(1.03); } }
+    .hero-content { position: relative; z-index: 2; max-width: 600px; animation: fadeUp 0.7s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--brown-light); color: var(--brown-deep);
+      font-size: 12px; font-weight: 700; padding: 0.35rem 1rem;
+      border-radius: 50px; margin-bottom: 1.5rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .status-dot { width: 7px; height: 7px; background: var(--sage); border-radius: 50%; animation: sdpulse 2.2s ease-in-out infinite; }
+    @keyframes sdpulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.6; transform:scale(1.5); } }
+    .hero h1 { font-family: 'Fredoka One', cursive; font-size: clamp(40px,6.5vw,68px); line-height: 1.1; color: var(--brown-deep); margin-bottom: 1.4rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub { font-size: 16px; line-height: 1.85; color: var(--text-muted); max-width: 460px; margin-bottom: 2.2rem; }
+    .hero-sub strong { color: var(--brown-dark); }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .alt-bg { background: var(--warm-white); }
+    .section-eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Fredoka One', cursive; font-size: clamp(26px,3.5vw,38px); color: var(--brown-deep); margin-bottom: 0.8rem; line-height: 1.2; }
+    .section-sub { font-size: 15px; color: var(--text-muted); line-height: 1.8; max-width: 540px; margin-bottom: 3rem; }
+
+    /* HONEST */
+    .honest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .honest-card { background: var(--cream); border: 1.5px solid var(--brown-light); border-radius: 18px; padding: 1.8rem; }
+    .honest-card h3 { font-family: 'Fredoka One', cursive; font-size: 19px; color: var(--brown-deep); margin-bottom: 0.6rem; }
+    .honest-card p { font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+    .honest-card.dark { background: var(--brown-deep); border-color: var(--brown-deep); }
+    .honest-card.dark h3, .honest-card.dark p { color: var(--cream); }
+    .honest-card.dark p { opacity: 0.8; }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
+    .service-card { background: var(--warm-white); border: 1.5px solid var(--brown-light); border-radius: 18px; padding: 1.8rem; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(91,64,40,0.1); border-color: var(--brown-mid); }
+    .service-icon { width: 44px; height: 44px; background: var(--brown-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--brown-dark); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 { font-family: 'Fredoka One', cursive; font-size: 18px; color: var(--brown-deep); margin-bottom: 0.5rem; }
+    .service-card p { font-size: 13px; line-height: 1.75; color: var(--text-muted); }
+    .service-price { display: inline-block; margin-top: 1rem; font-size: 12px; font-weight: 700; color: var(--accent); background: rgba(196,123,74,0.1); padding: 3px 10px; border-radius: 50px; }
+
+    /* PRICING */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; }
+    .pricing-card { background: var(--cream); border: 1.5px solid var(--brown-light); border-radius: 22px; padding: 2rem; text-align: center; position: relative; transition: transform 0.2s; }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.featured { background: var(--brown-deep); border-color: var(--brown-deep); }
+    .pricing-card.featured * { color: var(--cream) !important; }
+    .featured-label { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #FDF9F5 !important; font-size: 11px; font-weight: 800; padding: 3px 14px; border-radius: 50px; white-space: nowrap; letter-spacing: 0.05em; }
+    .pricing-name { font-family: 'Fredoka One', cursive; font-size: 21px; color: var(--brown-deep); margin-bottom: 0.4rem; }
+    .pricing-amount { font-family: 'Fredoka One', cursive; font-size: 46px; color: var(--accent); line-height: 1; margin: 0.7rem 0 0.2rem; }
+    .pricing-card.featured .pricing-amount { color: #F9C97C; }
+    .pricing-cycle { font-size: 12px; color: var(--text-light); margin-bottom: 1.5rem; }
+    .pricing-list { list-style: none; text-align: left; margin-bottom: 1.8rem; }
+    .pricing-list li { font-size: 13px; color: var(--text-muted); padding: 6px 0; border-bottom: 1px solid var(--brown-light); display: flex; gap: 8px; align-items: flex-start; }
+    .pricing-card.featured .pricing-list li { color: rgba(249,244,238,0.85); border-bottom-color: rgba(255,255,255,0.12); }
+    .pricing-list li::before { content: '—'; color: var(--accent); flex-shrink: 0; font-weight: 700; }
+    .pricing-card.featured .pricing-list li::before { color: #F9C97C; }
+    .btn-pricing { display: block; width: 100%; padding: 0.7rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--brown-mid); color: var(--brown-deep); background: transparent; transition: background 0.2s, color 0.2s; }
+    .btn-pricing:hover { background: var(--brown-dark); color: #FDF9F5; border-color: var(--brown-dark); }
+    .pricing-card.featured .btn-pricing { background: var(--accent); color: #FDF9F5; border-color: var(--accent); }
+    .pricing-card.featured .btn-pricing:hover { background: #b56e40; }
+
+    /* ABOUT */
+    .about-layout { display: grid; grid-template-columns: auto 1fr; gap: 4rem; align-items: start; }
+    .about-avatar { width: 220px; aspect-ratio: 1; background: var(--brown-light); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive; font-size: 64px; color: var(--brown-dark); flex-shrink: 0; position: relative; }
+    .about-avatar::after { content: ''; position: absolute; inset: -6px; border: 2px dashed var(--brown-mid); border-radius: 30px; animation: avspin 25s linear infinite; }
+    @keyframes avspin { to { transform: rotate(360deg); } }
+    .about-text h3 { font-family: 'Fredoka One', cursive; font-size: 24px; color: var(--brown-deep); margin-bottom: 1rem; }
+    .about-text p { font-size: 15px; line-height: 1.85; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .about-socials { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .social-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--brown-light); color: var(--brown-deep); font-size: 13px; font-weight: 700; padding: 0.45rem 1rem; border-radius: 50px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .social-pill:hover { background: var(--brown-mid); transform: translateY(-2px); }
+    .social-pill svg { width: 15px; height: 15px; }
+
+    /* CONTACT */
+    .contact-section { background: var(--brown-deep); }
+    .contact-section .section-title { color: var(--cream); }
+    .contact-section .section-eyebrow { color: #F9C97C; }
+    .contact-section .section-sub { color: rgba(249,244,238,0.65); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 2.5rem; align-items: center; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+    .contact-link-row { display: flex; align-items: center; gap: 10px; color: var(--cream); font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.2s; }
+    .contact-link-row:hover { opacity: 0.65; }
+    .contact-icon { width: 34px; height: 34px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 16px; height: 16px; }
+    .contact-cta-box { text-align: center; }
+    .contact-cta-box h3 { font-family: 'Fredoka One', cursive; font-size: 26px; color: #F9C97C; margin-bottom: 0.7rem; }
+    .contact-cta-box p { font-size: 14px; color: rgba(249,244,238,0.6); line-height: 1.75; margin-bottom: 1.5rem; }
+
+    /* FOOTER */
+    footer { background: var(--mocha); padding: 1.4rem 2.5rem; text-align: center; font-size: 12px; color: rgba(249,244,238,0.35); }
+    footer a { color: rgba(249,244,238,0.5); text-decoration: none; }
+    footer a:hover { color: #F9C97C; }
+
+    /* BOOKING PAGE */
+    #page-booking { min-height: 100vh; padding-top: 80px; background: var(--cream); }
+    .booking-hero { background: var(--warm-white); padding: 4rem 2.5rem 3rem; border-bottom: 1.5px solid var(--brown-light); text-align: center; }
+    .booking-hero h1 { font-family: 'Fredoka One', cursive; font-size: clamp(28px,4vw,44px); color: var(--brown-deep); margin-bottom: 0.7rem; }
+    .booking-hero p { font-size: 15px; color: var(--text-muted); max-width: 480px; margin: 0 auto; line-height: 1.8; }
+    .booking-layout { max-width: 960px; margin: 0 auto; padding: 3rem 2.5rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
+
+    /* FORM */
+    .booking-form-card { background: var(--warm-white); border: 1.5px solid var(--brown-light); border-radius: 22px; padding: 2rem; }
+    .booking-form-card h2 { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--brown-deep); margin-bottom: 1.5rem; }
+    .form-row { margin-bottom: 1.2rem; }
+    .form-row label { display: block; font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 0.4rem; letter-spacing: 0.03em; }
+    .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 0.65rem 0.9rem; font-family: 'Nunito', sans-serif; font-size: 14px; color: var(--text-main); background: var(--cream); border: 1.5px solid var(--brown-light); border-radius: 10px; transition: border-color 0.2s; outline: none; }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--brown-mid); }
+    .form-row textarea { height: 90px; resize: vertical; }
+    .form-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .meeting-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7rem; margin-top: 0.4rem; }
+    .meeting-opt input { display: none; }
+    .meeting-opt-label { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0.85rem 0.5rem; background: var(--cream); border: 1.5px solid var(--brown-light); border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; text-align: center; }
+    .meeting-opt-label svg { width: 22px; height: 22px; stroke: var(--brown-mid); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .meeting-opt input:checked + .meeting-opt-label { border-color: var(--brown-dark); background: var(--brown-light); color: var(--brown-deep); }
+    .meeting-opt input:checked + .meeting-opt-label svg { stroke: var(--brown-dark); }
+
+    .platform-detail { display: none; margin-top: 0.8rem; padding: 0.9rem 1rem; background: var(--brown-light); border-radius: 10px; font-size: 13px; color: var(--brown-deep); line-height: 1.7; }
+    .platform-detail.visible { display: block; }
+
+    .btn-book { width: 100%; padding: 0.85rem; background: var(--brown-deep); color: var(--cream); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; border: none; border-radius: 50px; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.15s; }
+    .btn-book:hover { background: var(--mocha); transform: translateY(-2px); }
+
+    .success-banner { display: none; background: rgba(154,175,139,0.15); border: 1.5px solid var(--sage); border-radius: 12px; padding: 0.9rem 1.2rem; font-size: 14px; color: #3a5e2a; font-weight: 600; margin-top: 1rem; text-align: center; }
+
+    /* BOOKINGS PANEL */
+    .bookings-panel { background: var(--warm-white); border: 1.5px solid var(--brown-light); border-radius: 22px; padding: 2rem; }
+    .bookings-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
+    .bookings-panel-header h2 { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--brown-deep); }
+    .bookings-count { background: var(--brown-light); color: var(--brown-deep); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 50px; }
+    .bookings-filter { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .filter-btn { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 50px; border: 1.5px solid var(--brown-light); background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+    .filter-btn.active { background: var(--brown-deep); color: var(--cream); border-color: var(--brown-deep); }
+
+    .booking-item { padding: 0.9rem; border: 1.5px solid var(--brown-light); border-radius: 14px; margin-bottom: 0.8rem; background: var(--cream); display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: start; }
+    .booking-item.pending { border-left: 3px solid #F9C97C; }
+    .booking-item.confirmed { border-left: 3px solid var(--sage); }
+    .booking-item.completed { border-left: 3px solid var(--brown-mid); opacity: 0.65; }
+    .booking-name { font-size: 14px; font-weight: 700; color: var(--brown-deep); margin-bottom: 2px; }
+    .booking-meta { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+    .booking-tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 50px; white-space: nowrap; }
+    .tag-pending { background: rgba(249,201,124,0.2); color: #8a6000; }
+    .tag-confirmed { background: rgba(154,175,139,0.2); color: #3a5e2a; }
+    .tag-completed { background: var(--brown-light); color: var(--brown-dark); }
+    .empty-state { text-align: center; padding: 2rem; color: var(--text-light); font-size: 14px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 720px) {
+      nav { padding: 0.9rem 1rem; }
+      .nav-links li:not(:last-child) { display: none; }
+      section { padding: 3.5rem 1.2rem; }
+      .honest-grid, .about-layout, .contact-grid, .booking-layout { grid-template-columns: 1fr; }
+      .about-avatar { width: 140px; }
+      .form-two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo" onclick="showPage('home')">Melody Chen</span>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home'); doScroll('#services')">Services</a></li>
+      <li><a onclick="showPage('home'); doScroll('#pricing')">Pricing</a></li>
+      <li><a onclick="showPage('home'); doScroll('#about')">About</a></li>
+      <li><a onclick="showPage('booking')" class="nav-cta">Book a call</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow"><span class="status-dot"></span> Open for new clients</div>
+        <h1>Let's grow your brand<br>on <span>social media</span></h1>
+        <p class="hero-sub">Hi, I'm <strong>Melody</strong> — a social media strategist and ad creative helping small businesses and creators build a real presence online. Thoughtful strategy, beautiful content, honest pricing.</p>
+        <div class="hero-actions">
+          <button class="btn btn-dark" onclick="showPage('booking')">Book a free call</button>
+          <button class="btn btn-outline" onclick="doScroll('#services')">See what I offer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-bg">
+      <div class="section-inner">
+        <span class="section-eyebrow">A note from me</span>
+        <h2 class="section-title">I'm a beginner — and that's good news for you</h2>
+        <p class="section-sub">I'm building my experience by doing real work at real-world prices. Here's what that means for you:</p>
+        <div class="honest-grid">
+          <div class="honest-card"><h3>Lower rates, for now</h3><p>Because I'm early in my journey, I charge a fraction of what agencies do. You get dedicated, passionate work without the big price tag.</p></div>
+          <div class="honest-card"><h3>First project is free</h3><p>Not sure if we're a good fit? Let's do one free trial run together — no strings attached. If you love the work, we go from there.</p></div>
+          <div class="honest-card"><h3>100% of my attention</h3><p>No handoffs, no junior staff. You work directly with me, and I genuinely care about your brand's growth with every piece of content.</p></div>
+          <div class="honest-card dark"><h3>I'm learning fast</h3><p>I've been deep-diving into social strategy, ad creative, and content systems. My skills grow weekly — and so will your results.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-inner">
+        <span class="section-eyebrow">What I do</span>
+        <h2 class="section-title">Services</h2>
+        <p class="section-sub">From content strategy to ad creation — here's how I can help your brand show up online with clarity and intention.</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <h3>Social Media Strategy</h3>
+            <p>What to post, when to post, and how to build an audience that actually cares. Platform-specific planning for Instagram, TikTok, and more.</p>
+            <span class="service-price">From $0 (trial) / $50+</span>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <h3>Ad Creative & Campaigns</h3>
+            <p>Eye-catching visuals and copy designed to stop the scroll. I'll design creatives and help set up your first paid campaign on Meta or Instagram.</p>
+            <span class="service-price">From $0 (trial) / $60+</span>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <h3>Content Creation</h3>
+            <p>Captions, post ideas, content calendars — stay consistent without staring at a blank screen. I'll build a system that fits your brand voice.</p>
+            <span class="service-price">From $0 (trial) / $40+</span>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <h3>Profile Audit</h3>
+            <p>I'll review your current social profiles and tell you exactly what's working, what's not, and how to make your brand look more polished.</p>
+            <span class="service-price">Free, one-time</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="alt-bg">
+      <div class="section-inner">
+        <span class="section-eyebrow">Pricing</span>
+        <h2 class="section-title">Honest pricing</h2>
+        <p class="section-sub">No hidden fees, no long-term contracts. Start with a free trial, upgrade when you're ready.</p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <p class="pricing-name">Free Trial</p>
+            <p class="pricing-amount">$0</p>
+            <p class="pricing-cycle">One complete project, on me</p>
+            <ul class="pricing-list">
+              <li>Your choice of service</li>
+              <li>Strategy session included</li>
+              <li>Revisions until you're happy</li>
+              <li>No obligation to continue</li>
+            </ul>
+            <button class="btn-pricing" onclick="showPage('booking')">Claim free trial</button>
+          </div>
+          <div class="pricing-card featured">
+            <span class="featured-label">Most popular</span>
+            <p class="pricing-name">Starter</p>
+            <p class="pricing-amount">$50</p>
+            <p class="pricing-cycle">per month</p>
+            <ul class="pricing-list">
+              <li>8 custom posts per month</li>
+              <li>Captions + hashtag research</li>
+              <li>1 ad creative design</li>
+              <li>Monthly strategy call</li>
+              <li>Unlimited DM support</li>
+            </ul>
+            <button class="btn-pricing" onclick="showPage('booking')">Get started</button>
+          </div>
+          <div class="pricing-card">
+            <p class="pricing-name">Growth</p>
+            <p class="pricing-amount">$120</p>
+            <p class="pricing-cycle">per month</p>
+            <ul class="pricing-list">
+              <li>20 posts + stories</li>
+              <li>3 ad creatives</li>
+              <li>Campaign setup & tracking</li>
+              <li>Bi-weekly strategy calls</li>
+              <li>Profile refresh included</li>
+            </ul>
+            <button class="btn-pricing" onclick="showPage('booking')">Let's chat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-inner">
+        <span class="section-eyebrow">About me</span>
+        <h2 class="section-title">Hey, I'm Melody</h2>
+        <div class="about-layout">
+          <div><div class="about-avatar">M</div></div>
+          <div class="about-text">
+            <h3>Creative by nature, strategic by choice.</h3>
+            <p>I'm Melody Chen — a social media strategist and creative with a background in visual arts and drawing. I've been channeling that eye for aesthetics into helping brands look and feel amazing online.</p>
+            <p>I'm at the beginning of my professional journey, which means I'm motivated, hungry to learn, and not taking a single project for granted. I genuinely love figuring out what makes people stop mid-scroll — and building that for the brands I work with.</p>
+            <p>When I'm not designing or planning content, you'll find me sketching, studying campaigns, or nerding out about what makes a great brand story.</p>
+            <div class="about-socials">
+              <a class="social-pill" href="https://www.youtube.com/@chenmeldraw" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                YouTube
+              </a>
+              <a class="social-pill" href="https://www.instagram.com/melodychenchih/" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                Instagram
+              </a>
+              <a class="social-pill" href="https://discord.com/channels/1505397467167064158/1505397468693794948" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                Discord
+              </a>
+              <a class="social-pill" href="mailto:nelodychen@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-inner">
+        <span class="section-eyebrow">Get in touch</span>
+        <h2 class="section-title">Let's talk</h2>
+        <p class="section-sub">Have a project in mind? My inbox is always open. I reply within 24 hours.</p>
+        <div class="contact-grid">
+          <div class="contact-links">
+            <a class="contact-link-row" href="mailto:nelodychen@gmail.com">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              nelodychen@gmail.com
+            </a>
+            <a class="contact-link-row" href="https://www.instagram.com/melodychenchih/" target="_blank">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>
+              @melodychenchih
+            </a>
+            <a class="contact-link-row" href="https://www.youtube.com/@chenmeldraw" target="_blank">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+              @chenmeldraw on YouTube
+            </a>
+            <a class="contact-link-row" href="https://discord.com/channels/1505397467167064158/1505397468693794948" target="_blank">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></span>
+              Join the Discord
+            </a>
+          </div>
+          <div class="contact-cta-box">
+            <h3>Ready to start?</h3>
+            <p>Send me a message or book a call directly — let's start with something small and see where it goes.</p>
+            <button class="btn btn-accent" onclick="showPage('booking')">Book a free call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Melody Chen &nbsp;·&nbsp; <a href="mailto:nelodychen@gmail.com">nelodychen@gmail.com</a></p>
+    </footer>
+
+  </div>
+
+  <!-- BOOKING PAGE -->
+  <div id="page-booking" class="page">
+
+    <div class="booking-hero">
+      <span class="section-eyebrow" style="display:block; margin-bottom:0.5rem;">Schedule a call</span>
+      <h1>Book time with Melody</h1>
+      <p>Fill out the form below to request a session. I'll confirm your booking via email within 24 hours.</p>
+    </div>
+
+    <div class="booking-layout">
+
+      <div class="booking-form-card">
+        <h2>Request a session</h2>
+
+        <div class="form-row">
+          <label>Your name</label>
+          <input type="text" id="f-name" placeholder="e.g. Alex Johnson" />
+        </div>
+        <div class="form-row">
+          <label>Email address</label>
+          <input type="email" id="f-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-two-col">
+          <div class="form-row">
+            <label>Preferred date</label>
+            <input type="date" id="f-date" />
+          </div>
+          <div class="form-row">
+            <label>Preferred time</label>
+            <input type="time" id="f-time" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Service you're interested in</label>
+          <select id="f-service">
+            <option value="">— Select one —</option>
+            <option>Free Trial Project</option>
+            <option>Social Media Strategy</option>
+            <option>Ad Creative & Campaigns</option>
+            <option>Content Creation</option>
+            <option>Profile Audit (free)</option>
+            <option>Starter Package — $50/mo</option>
+            <option>Growth Package — $120/mo</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>How would you like to meet?</label>
+          <div class="meeting-options">
+            <label class="meeting-opt">
+              <input type="radio" name="platform" value="zoom" onchange="updatePlatformInfo()" />
+              <span class="meeting-opt-label">
+                <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                Zoom
+              </span>
+            </label>
+            <label class="meeting-opt">
+              <input type="radio" name="platform" value="meet" onchange="updatePlatformInfo()" />
+              <span class="meeting-opt-label">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Google Meet
+              </span>
+            </label>
+            <label class="meeting-opt">
+              <input type="radio" name="platform" value="phone" onchange="updatePlatformInfo()" />
+              <span class="meeting-opt-label">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Phone
+              </span>
+            </label>
+          </div>
+          <div class="platform-detail" id="platform-info"></div>
+        </div>
+
+        <div class="form-row">
+          <label>Anything else I should know?</label>
+          <textarea id="f-notes" placeholder="Tell me about your brand, goals, or questions..."></textarea>
+        </div>
+
+        <button class="btn-book" onclick="submitBooking()">Request booking</button>
+        <div class="success-banner" id="success-banner">Your booking request has been sent! I'll confirm via email within 24 hours.</div>
+      </div>
+
+      <div class="bookings-panel">
+        <div class="bookings-panel-header">
+          <h2>Upcoming sessions</h2>
+          <span class="bookings-count" id="bookings-count">0 booked</span>
+        </div>
+        <div class="bookings-filter">
+          <button class="filter-btn active" onclick="filterBookings('all',this)">All</button>
+          <button class="filter-btn" onclick="filterBookings('pending',this)">Pending</button>
+          <button class="filter-btn" onclick="filterBookings('confirmed',this)">Confirmed</button>
+          <button class="filter-btn" onclick="filterBookings('completed',this)">Completed</button>
+        </div>
+        <div id="bookings-list"></div>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>© 2026 Melody Chen &nbsp;·&nbsp; <a href="mailto:nelodychen@gmail.com">nelodychen@gmail.com</a> &nbsp;·&nbsp; <span style="cursor:pointer;" onclick="showPage('home')">Back to main site</span></p>
+    </footer>
+
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function doScroll(sel) {
+      setTimeout(() => {
+        const el = document.querySelector(sel);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    const platformInfo = {
+      zoom: "I'll send you a Zoom link via email after confirming. No account needed — just click the link at meeting time.",
+      meet: "I'll send a Google Meet link with your confirmation email. Works in any browser, no install required.",
+      phone: "Please include your phone number in the notes below. I'll call you at the scheduled time."
+    };
+
+    function updatePlatformInfo() {
+      const val = document.querySelector('input[name="platform"]:checked')?.value;
+      const box = document.getElementById('platform-info');
+      if (val) { box.textContent = platformInfo[val]; box.classList.add('visible'); }
+    }
+
+    let bookings = [
+      { name: 'Sample Client', service: 'Profile Audit (free)', date: '2026-05-20', time: '10:00', platform: 'zoom', status: 'confirmed' },
+      { name: 'Demo Brand Co.', service: 'Free Trial Project', date: '2026-05-23', time: '14:00', platform: 'meet', status: 'pending' }
+    ];
+
+    let currentFilter = 'all';
+
+    function renderBookings() {
+      const list = document.getElementById('bookings-list');
+      const filtered = currentFilter === 'all' ? bookings : bookings.filter(b => b.status === currentFilter);
+      document.getElementById('bookings-count').textContent = bookings.length + ' booked';
+      if (!filtered.length) { list.innerHTML = '<div class="empty-state">No bookings in this category.</div>'; return; }
+      const platLabel = { zoom: 'Zoom', meet: 'Google Meet', phone: 'Phone call' };
+      list.innerHTML = filtered.map(b => {
+        const d = new Date(b.date + 'T' + b.time);
+        const ds = d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+        const ts = d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+        const tl = b.status.charAt(0).toUpperCase() + b.status.slice(1);
+        return `<div class="booking-item ${b.status}">
+          <div>
+            <div class="booking-name">${b.name}</div>
+            <div class="booking-meta">${b.service}<br>${ds} at ${ts} · ${platLabel[b.platform] || b.platform}</div>
+          </div>
+          <span class="booking-tag tag-${b.status}">${tl}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function filterBookings(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderBookings();
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('f-name').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const date = document.getElementById('f-date').value;
+      const time = document.getElementById('f-time').value;
+      const service = document.getElementById('f-service').value;
+      const platform = document.querySelector('input[name="platform"]:checked')?.value;
+      if (!name || !email || !date || !time || !service || !platform) {
+        alert('Please fill out all fields and choose a meeting platform.');
+        return;
+      }
+      bookings.unshift({ name, service, date, time, platform, status: 'pending' });
+      renderBookings();
+      ['f-name','f-email','f-date','f-time','f-notes'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-service').value = '';
+      document.querySelectorAll('input[name="platform"]').forEach(r => r.checked = false);
+      document.getElementById('platform-info').classList.remove('visible');
+      const banner = document.getElementById('success-banner');
+      banner.style.display = 'block';
+      setTimeout(() => banner.style.display = 'none', 5000);
+    }
+
+    renderBookings();
+    document.getElementById('f-date').min = new Date().toISOString().split('T')[0];
+  </script>
+
+</body>
+</html>
